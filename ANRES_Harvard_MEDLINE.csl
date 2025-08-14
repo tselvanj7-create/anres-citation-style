@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0"
+    class="in-text" 
+    name="ANRES (Harvard MEDLINE)" 
+    default-locale="en-US">
+  <info>
+    <title>ANRES (Harvard MEDLINE)</title>
+    <id>http://www.zotero.org/styles/anres-harvard-medline</id>
+    <link href="http://www.zotero.org/styles/anres-harvard-medline" rel="self"/>
+    <link href="http://www.zotero.org/styles/elsevier-harvard" rel="template"/>
+    <author>
+      <name>Custom GPT-5 Generator</name>
+    </author>
+    <category citation-format="author-date"/>
+    <updated>2025-08-13T00:00:00+00:00</updated>
+    <summary>ANRES format based on Harvard Elsevier with MEDLINE journal abbreviations</summary>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " initialize-with="." name-as-sort-order="first"/>
+      <label form="short" prefix=", "/>
+      <et-al term="et-al" font-style="italic"/>
+    </names>
+  </macro>
+
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="title">
+    <text variable="title" text-case="sentence"/>
+  </macro>
+
+  <macro name="container-title">
+    <text variable="container-title" form="short" font-style="italic"/>
+  </macro>
+
+  <macro name="pages">
+    <group delimiter=": ">
+      <text variable="volume"/>
+      <text variable="page" form="short"/>
+    </group>
+  </macro>
+
+  <macro name="doi">
+    <text variable="DOI" prefix="doi.org/"/>
+  </macro>
+
+  <citation collapse="year" delimiter="; ">
+    <sort>
+      <key macro="author"/>
+      <key macro="issued"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <text macro="author"/>
+      <text macro="issued" prefix=", "/>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="true" et-al-min="9" et-al-use-first="3" delimiter=". ">
+    <sort>
+      <key macro="author"/>
+      <key macro="issued"/>
+    </sort>
+    <layout>
+      <text macro="author"/>
+      <text macro="issued" prefix=". "/>
+      <text macro="title" prefix=". "/>
+      <text macro="container-title" prefix=". "/>
+      <text macro="pages" prefix=". "/>
+      <text macro="doi" prefix=". "/>
+    </layout>
+  </bibliography>
+</style>
